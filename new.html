@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Name | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="new.css">
+</head>
+
+<body>
+
+    <div id="loader" aria-live="polite">
+        <div id="pct">0<small>%</small></div>
+        <div class="bar"><i id="fill"></i></div>
+        <span>Loading portfolio...</span>
+    </div>
+
+    <canvas id="stars" aria-hidden="true"></canvas>
+
+    <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="main-navigation-links">
+            <span>Menu</span>
+            <i class="bx bx-chevron-down" aria-hidden="true"></i>
+        </button>
+        <div class="nav__links" id="main-navigation-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home">
+            <div class="wrap hero">
+                <div>
+                    <h1><span class="grad">Welcome to</span><br>My Portfolio</h1>
+                    <p class="type" id="typed"></p>
+                    <p>I started out curious and it turned into a passion. I like experimenting with code, exploring new
+                        technology, and turning ideas into something real, from clean web layouts to interactive
+                        experiences.</p>
+                    <div class="row">
+                        <a class="btn primary" href="#portfolio">View Projects</a>
+                        <a class="btn" href="#contact">Contact Me</a>
+                    </div>
+                   <div class="social-icons">
+                        <a href="https://www.facebook.com/jonimae.ermido"
+                            target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="bx bxl-facebook"></i>
+                        </a>
+
+                        <a href="https://x.com/JonimaeErmido"
+                            target="_blank" rel="noopener nereferrer" aria-label="Twitter">
+                            <i class="bx bxl-twitter"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/aia.jho?knvt=Yml6amR3and0N3Ri"
+                            target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="bx bxl-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/jonimae-ermido-0b1332455 "
+                            target="=_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="bx bxl-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="lanyard" aria-hidden="true">
+                    <div class="lanyard-straps">
+                        <div class="lanyard-strap"></div>
+                        <div class="lanyard-strap"></div>
+                    </div>
+                    <div class="lanyard-reel">
+                        <div class="reel-face"></div>
+                        <div class="reel-hook"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-window">
+                            <img class="card-art" src="Profile in ID card.png" alt="Jonimae B. Ermido student ID card">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="wrap">
+                <h2 style="text-align:center">ABOUT ME</h2>
+                <div class="about">
+                    <div class="intro">
+                        <h2><span class="grad">Hi, I'm</span><br>Jonimae B. Ermido</h2>
+                        <a class="btn primary" href="#contact">Contact Me</a>
+                    </div>
+                    <div class="me"><img src="creative.jpeg" alt="About Me Picture"></div>
+                    <div class="txt">
+                        <p>I'm a <strong>web developer and designer</strong> focused on building functional and
+                            good-looking digital products. I combine code and design to create sites that feel smooth on
+                            every screen.</p>
+                        <p>I'm taking up <strong>BS Information Technology at Catanduanes State University</strong> and
+                            I'm a <strong>CSS NC II passer</strong>. I work with HTML, CSS, JavaScript, and modern
+                            frameworks, and I'm looking for a team where I can ship real work and keep growing.</p>
+                        <div class="row"><a class="btn" href="#portfolio">View Projects</a></div>
+                    </div>
+                </div>
+                <div class="education">
+                    <h3>Education</h3>
+                    <div class="edu" aria-label="Education history">
+                        <article class="ed">
+                            <div class="edu-logo"><img src="CATSU logo.jpg" alt="Catanduanes State University"></div>
+                            <div class="edu-info">
+                                <h4>Catanduanes State University</h4>
+                                <p>Bachelor of Science in Information Technology</p>
+                                <span>2026 - 2027</span>
+                            </div>
+                        </article>
+                        <article class="ed">
+                            <div class="edu-logo"><img src="CSF logo.jpg" alt="Caramoran School of Fisheries"></div>
+                            <div class="edu-info">
+                                <h4>Caramoran School of Fisheries</h4>
+                                <p>Senior High School</p>
+                                <span>2024 - 2026</span>
+                            </div>
+                        </article>
+                        <article class="ed">
+                            <div class="edu-logo"><img src="CSF logo.jpg" alt="Caramoran School of Fisheries"></div>
+                            <div class="edu-info">
+                                <h4>Caramoran School of Fisheries</h4>
+                                <p>Junior High School</p>
+                                <span>2020 - 2023</span>
+                            </div>
+                        </article>
+                        <article class="ed">
+                            <div class="edu-logo"><img src="IES logo.jpg" alt="Inalmasinan Elementary School"></div>
+                            <div class="edu-info">
+                                <h4>Inalmasinan Elementary School</h4>
+                                <p>Elementary</p>
+                                <span>2013 - 2019</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div class="music-banner">
+                    <div class="music-heading">
+                        <h2>Good Tracks.<br><span>Better Code</span></h2>
+                    <p>Music helps me focus while I create websites,
+                        explore technology, and turn ideas into projects.</p>
+                    <a href="#" class="music-badge">
+                        <i class="bx bxs-music"></i>
+                        Daily Rotation
+                        <i class="bx bx-link-external"></i>
+                    </a>
+                    </div>
+                    <div class="music-player">
+                    <div class="player-top">
+                        <div class="album-art" aria-hidden="true">
+                            <i class="bx bxs-music"></i>
+                    </div>
+
+                    <div class="track-info">
+                        <h3 id="current-track">Training Wheels</h3>
+                        <p id="current-artist">Melanie Martinez</p>
+                        <span class="player-label">Your music rotation</span>
+                    </div>
+                </div>
+
+                <audio
+                    id="playlist-audio"
+                    controls
+                    preload="none"
+                    src="Melanie_Martinez_-_Training_Wheels__Official_Audio_(128k).m4a">
+                </audio>
+                    <div class="playlist" aria-label="Song list">
+                            <button class="playlist-item active"
+                            type="button"
+                            data-src="Melanie_Martinez_-_Training_Wheels__Official_Audio_(128k).m4a"
+                            data-title="Training Wheels"
+                            data-artist="Melanie Martinez">
+                            <span><strong>Training Wheels</strong><small>Melanie Martinez</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="bye_x_Circus_-_Britney_Spears___altare__mashup_(128k).m4a"
+                            data-title="Circus Mashup"
+                            data-artist="Britney Spears / Altare">
+                            <span><strong>Circus Mashup</strong><small>Britney Spears / Altare</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="GDEE_-_Alice__Lyrics_(128k).m4a"
+                            data-title="Alice"
+                            data-artist="GDEE">
+                            <span><strong>Alice</strong><small>GDEE</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="Na_Para_Bang(128k).m4a"
+                            data-title="Na Para Bang"
+                            data-artist="Mariah Deborah">
+                            <span><strong>Na Para Bang</strong><small>Mariah Deborah</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="NIKI_-_Autumn__Official_Lyric_Video_(128k).m4a"
+                            data-title="Autumn"
+                            data-artist="NIKI">
+                            <span><strong>Autumn</strong><small>NIKI</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="NIKI_-_urs____Lyrics(128k).m4a"
+                            data-title="urs"
+                            data-artist="NIKI">
+                            <span><strong>urs</strong><small>NIKI</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="NIKI_-_You_ll_Be_in_My_Heart__Lyrics__ft._Phil_Collins(128k).m4a"
+                            data-title="You'll Be in My Heart"
+                            data-artist="NIKI / Phil Collins">  
+                            <span><strong>You'll Be in My Heart</strong><small>NIKI / Phil Collins</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="Angela_Ken_-_Ako_Naman_Muna__Lyrics_(128k).m4a"
+                            data-title="Ako Naman Muna"
+                            data-artist="Angela Ken">
+                            <span><strong>Ako Naman Muna</strong><small>Angela Ken</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="Hailee_Steinfeld,_BloodPop®_-_Capital_Letters__Lyrics___Lyrics_Video_(128k).m4a"
+                            data-title="Capital Letters"
+                            data-artist="Hailee Steinfeld / BloodPop®">
+                            <span><strong>Capital Letters</strong><small>Hailee Steinfeld / BloodPop®</small></span>
+                            </button>
+                    <button class="playlist-item"
+                            type="button"
+                            data-src="Up_Dharma_Down_-_Unti-Unti(128k).m4a"
+                            data-title="Unti-Unti"
+                            data-artist="Up Dharma Down">   
+                            <span><strong>Unti-Unti</strong><small>Up Dharma Down</small></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="portfolio">
+            <div class="wrap">
+                <h2 style="text-align:center">Portfolio</h2>
+                <div class="tabs" role="tablist">
+                    <button role="tab" aria-selected="true" data-t="projects">Projects</button>
+                    <button role="tab" aria-selected="false" data-t="certs">Certificates</button>
+                    <button role="tab" aria-selected="false" data-t="service">Services</button>
+                    <button role="tab" aria-selected="false" data-t="skills">Skills</button>
+                </div>
+
+                <div class="pane show" id="projects">
+                    <article class="proj">
+                        <div class="shot">
+                            <img src="Automated Class Schedule Preview.png" alt="Preview of the Automated Class Schedule">
+                        </div>
+                        <div class="body">
+                            <h3>Automated Class Schedule</h3>
+                            <p>
+                                An Excel-based scheduling tool that generates class programs for Junior and Senior High School sections, built to replace the manual, paper-based process at Caramoran School of Fisheries and reduce teacher conflicts and overlapping classes.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pane" id="certs">
+                    <article class="proj">
+                        <div class="shot">
+                            <img src="NC signature covered.png" alt="CSS NC II Certificate">
+                        </div>
+                        <div class="body">
+                            <h3>CSS NC II</h3>
+                            <p>TESDA national certificate.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pane services__container" id="service">
+                    <h3 class="services__heading"><span>My</span> Services</h3>
+                    <article class="services__card">
+                        <button class="services__button" type="button" aria-expanded="false" aria-controls="service-details-website">
+                            <i class="bx bx-code-alt services__icon" aria-hidden="true"></i>
+                            <span class="services__name">Website Developer</span>
+                            <span class="services__arrow" aria-hidden="true"><i class="bx bx-chevron-down"></i></span>
+                        </button>
+                        <div class="services__data" id="service-details-website" aria-hidden="true">
+                            <div class="services__details">
+                                <p>I build responsive, polished websites that help businesses and clients bring their ideas online.</p>
+                                <ul class="services__tags" aria-label="Website development skills">
+                                    <li>Web development</li><li>Web performance</li><li>Basic SEO</li><li>Responsive design</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="services__card">
+                        <button class="services__button" type="button" aria-expanded="false" aria-controls="service-details-backend">
+                            <i class="bx bx-data services__icon" aria-hidden="true"></i>
+                            <span class="services__name">Backend Developer</span>
+                            <span class="services__arrow" aria-hidden="true"><i class="bx bx-chevron-down"></i></span>
+                        </button>
+                        <div class="services__data" id="service-details-backend" aria-hidden="true">
+                            <div class="services__details">
+                                <p>I create the server-side features that support websites, including data handling and connections between services.</p>
+                                <ul class="services__tags" aria-label="Backend development skills">
+                                    <li>Server-side logic</li><li>Database</li><li>API integration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="services__card">
+                        <button class="services__button" type="button" aria-expanded="false" aria-controls="service-details-design">
+                            <i class="bx bx-paint services__icon" aria-hidden="true"></i>
+                            <span class="services__name">Web Designer</span>
+                            <span class="services__arrow" aria-hidden="true"><i class="bx bx-chevron-down"></i></span>
+                        </button>
+                        <div class="services__data" id="service-details-design" aria-hidden="true">
+                            <div class="services__details">
+                                <p>I design clear, visually engaging web experiences with a focus on usability and your brand.</p>
+                                <ul class="services__tags" aria-label="Web design skills">
+                                    <li>UI design</li><li>Visual design</li><li>User experience</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="services__card">
+                        <button class="services__button" type="button" aria-expanded="false" aria-controls="service-details-mobile">
+                            <i class="bx bx-mobile-alt services__icon" aria-hidden="true"></i>
+                            <span class="services__name">Mobile Optimization</span>
+                            <span class="services__arrow" aria-hidden="true"><i class="bx bx-chevron-down"></i></span>
+                        </button>
+                        <div class="services__data" id="service-details-mobile" aria-hidden="true">
+                            <div class="services__details">
+                                <p>I optimize websites for phones and tablets so they load quickly and are easy to use on any screen.</p>
+                                <ul class="services__tags" aria-label="Mobile optimization skills">
+                                    <li>Responsive layouts</li><li>Mobile performance</li><li>Accessibility</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="skills pane" id="skills">
+                    <h2 class="section__title">
+                        My <span>Skills</span>
+                    </h2>
+                    <p class="skills__description">
+                        My skills are those I've learned and developed. By studying, focusing, and being consistent in what I love most.
+                    </p>
+                    <div class="skills__container container grid">
+                        <article class="skills__card">
+                            <div class="skills__profession">
+                                <i class="bx bx-code-alt skills__icon" aria-hidden="true"></i>
+                                <h2 class="skills__title">Frontend</h2>
+                            </div>
+
+                            <ul class="skills__list">
+                                <li class="skills__item">
+                                    <img src="html-5.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">HTML</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="css_old.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">CSS</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="javascript.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">JavaScript</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="react_light.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">React</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="git.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Git</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="github_dark.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">GitHub</span>
+                                </li>
+                            </ul>
+                            <div class="blob-small"></div>
+                        </article>
+
+                        <article class="skills__card">
+                            <div class="skills__profession">
+                                <i class="bx bx-data skills__icon"></i>
+                                <h2 class="skills__title">Backend</h2>
+                            </div>
+
+                            <ul class="skills__list">
+                                <li class="skills__item">
+                                    <img src="laravel.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Laravel</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="postgresql.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">PostgreSQL</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="nodejs.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Node.js</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="dotnet.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">.Net</span>
+                                </li>
+                                
+                                <li class="skills__item">
+                                    <img src="supabase.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Supabase</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="socketio-icon-dark.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Socket.io</span>
+                                </li>
+                            </ul>
+                            <div class="blob-small"></div>
+                        </article>
+
+                        <article class="skills__card">
+                            <div class="skills__profession">
+                                <i class="bx bx-palette skills__icon"></i>
+                                <h2 class="skills__title">Design</h2>
+                            </div>
+
+                            <ul class="skills__list">
+                                <li class="skills__item">
+                                    <img src="figma.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Figma</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="blender.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Blender</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="after-effects.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">After Effects</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="photoshop.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Photoshop</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="illustrator.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Illustrator</span>
+                                </li>
+
+                                <li class="skills__item">
+                                    <img src="framer_dark.svg" alt="Technical Skills" class="skills__img">
+                                    <span class="skills__name">Framer</span>
+                                </li>
+                            </ul>
+                            <div class="blob-small"></div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="wrap">
+                <h2 style="text-align:center">Contact</h2>
+                <div class="contact">
+                    <div class="panel">
+                        <form id="msgForm" action="https://api.web3forms.com/submit" method="POST" class="contact">
+                            <div class="contact-left-title">
+                                <h3>Send a messagge</h3>
+                            </div>
+                            <input type="hidden" name="access_key" value="d371aef9-faee-4482-978e-9dddce6c5cd6">
+
+                            <label for="n">Name</label>
+                            <input id="n" name="name" placeholder="Full name" required>
+
+                            <label for="e">Email</label>
+                            <input id="e" name="email" type="email" placeholder="Your Email" required>
+
+                            <label for="m">Message</label>
+                            <textarea id="m" name="message" placeholder="Your message" required></textarea>
+
+                            <button class="btn primary" type="submit">Send Message</button>
+                            <p id="msgFormStatus" class="form-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+         <div class="social-icons">
+                        <a href="https://www.facebook.com/jonimae.ermido"
+                            target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="bx bxl-facebook"></i>
+                        </a>
+
+                        <a href="https://x.com/JonimaeErmido"
+                            target="_blank" rel="noopener nereferrer" aria-label="Twitter">
+                            <i class="bx bxl-twitter"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/aia.jho?knvt=Yml6amR3and0N3Ri"
+                            target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <i class="bx bxl-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/jonimae-ermido-0b1332455 "
+                            target="=_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                            <i class="bx bxl-linkedin"></i>
+                        </a>
+                    </div>
+
+        <ul class="list">
+            <li>
+                <a href="#">FAQ</a>
+            </li>
+
+            <li>
+                <a href="#about">About Me</a>
+            </li>
+
+            <li>
+                <a href="#portfolio">Portfolio</a>
+            </li>
+
+            <li> 
+                <a href="#contact">Contact</a>
+            </li>
+        </ul>
+
+        <p class="copyright">
+            © Jonimae Ermido | All Rights Reserved 2026
+        </p>
+    </footer>
+
+    <audio id="background-music" loop preload="none">
+        <source src="Melanie_Martinez_-_Training_Wheels__Official_Audio_(128k).m4a" type="audio/mp4">
+    </audio>
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false">Play music</button>
+
+    <script src="new.js"></script>
+</body>
+
+</html>
