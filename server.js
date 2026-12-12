@@ -100,7 +100,7 @@ const server = http.createServer(async function (request, response) {
     }
 
     const urlPath = decodeURIComponent(request.url.split('?')[0]);
-    const requestedPath = urlPath === '/' ? '/new.html' : urlPath;
+    const requestedPath = urlPath === '/' ? '/index.html' : urlPath;
     const filePath = path.resolve(root, '.' + requestedPath);
 
     if (filePath !== root && !filePath.startsWith(root + path.sep)) {

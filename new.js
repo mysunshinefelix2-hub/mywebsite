@@ -38,6 +38,21 @@ menuIcon.oneclick = () => {
 })();
 
 (function () {
+    var card = document.querySelector('.lanyard .card');
+    if (!card || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    card.addEventListener('pointermove', function (event) {
+        var rect = card.getBoundingClientRect();
+        var horizontalPosition = (event.clientX - rect.left) / rect.width - 0.5;
+        card.style.setProperty('--card-tilt', (horizontalPosition * 10).toFixed(2) + 'deg');
+    });
+
+    card.addEventListener('pointerleave', function () {
+        card.style.removeProperty('--card-tilt');
+    });
+})();
+
+(function () {
     var c = document.getElementById('stars'), x = c.getContext('2d'), s = [], shootingStars = [];
     var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     function size() {
@@ -116,8 +131,8 @@ document.querySelectorAll('#service .services__button').forEach(function (button
     });
 });
 
-    
-    document.querySelectorAll('.tabs button').forEach(function (b) {
+
+document.querySelectorAll('.tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
         document.querySelectorAll('.tabs button').forEach(function (o) { o.setAttribute('aria-selected', o === b) });
         document.querySelectorAll('.pane').forEach(function (p) { p.classList.toggle('show', p.id === b.dataset.t) });
@@ -199,54 +214,54 @@ document.querySelector('.nav').addEventListener('click', function (event) {
     if (window.location.hash !== link.hash) history.pushState(null, '', link.hash);
 });
 
-    var messageForm = document.getElementById('msgForm');
-    var messageStatus = document.getElementById('msgFormStatus');
-    var messageSending = false;
-    messageForm.addEventListener('submit', function (event) {
-        event.preventDefault();
-        if (messageSending) return;
+var messageForm = document.getElementById('msgForm');
+var messageStatus = document.getElementById('msgFormStatus');
+var messageSending = false;
+messageForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (messageSending) return;
 
-        messageSending = true;
-        var submitButton = messageForm.querySelector('button[type="submit"]');
-        var buttonText = submitButton.textContent;
-        submitButton.disabled = true;
-        submitButton.textContent = 'Sending...';
-        messageStatus.dataset.state = 'sending';
-        messageStatus.textContent = 'Sending your message...';
+    messageSending = true;
+    var submitButton = messageForm.querySelector('button[type="submit"]');
+    var buttonText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending...';
+    messageStatus.dataset.state = 'sending';
+    messageStatus.textContent = 'Sending your message...';
 
-        fetch(messageForm.action, {
-            method: 'POST',
-            headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(Object.fromEntries(new FormData(messageForm)))
-        })
-            .then(function (response) {
-                return response.json().then(function (result) {
-                    if (!response.ok) throw new Error(result.message || 'The message service returned an error.');
-                    return result;
-                });
-            })
-            .then(function (result) {
-                if (result.success !== true && result.success !== 'true') {
-                    throw new Error(result.message || 'The message service did not accept the message.');
-                }
-                messageForm.reset();
-                messageStatus.dataset.state = 'success';
-                messageStatus.textContent = result.message || 'Your message was sent successfully.';
-            })
-            .catch(function (error) {
-                console.error('Unable to send the portfolio message.', error);
-                messageStatus.dataset.state = 'error';
-                messageStatus.textContent = 'Could not send your message: ' + error.message;
-            })
-            .finally(function () {
-                messageSending = false;
-                submitButton.disabled = false;
-                submitButton.textContent = buttonText;
+    fetch(messageForm.action, {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(Object.fromEntries(new FormData(messageForm)))
+    })
+        .then(function (response) {
+            return response.json().then(function (result) {
+                if (!response.ok) throw new Error(result.message || 'The message service returned an error.');
+                return result;
             });
-    });
+        })
+        .then(function (result) {
+            if (result.success !== true && result.success !== 'true') {
+                throw new Error(result.message || 'The message service did not accept the message.');
+            }
+            messageForm.reset();
+            messageStatus.dataset.state = 'success';
+            messageStatus.textContent = result.message || 'Your message was sent successfully.';
+        })
+        .catch(function (error) {
+            console.error('Unable to send the portfolio message.', error);
+            messageStatus.dataset.state = 'error';
+            messageStatus.textContent = 'Could not send your message: ' + error.message;
+        })
+        .finally(function () {
+            messageSending = false;
+            submitButton.disabled = false;
+            submitButton.textContent = buttonText;
+        });
+});
 
 musicToggle.addEventListener('click', function () {
     if (backgroundMusic.paused) {
